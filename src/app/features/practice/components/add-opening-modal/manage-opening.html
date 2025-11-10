@@ -1,0 +1,15 @@
+<div class="card flex justify-center">
+  <p-selectbutton
+    [options]="pageOptions"
+    [(ngModel)]="selectedPage"
+    [disabled]="openings.length === 0"
+    optionLabel="label"
+    optionValue="value"
+    aria-labelledby="basic"
+  />
+</div>
+@if(selectedPage() === pageOptionsEnum.EDIT){
+<app-edit-opening [openings]="openings()" (reloadOpenings)="reloadOpenings()"></app-edit-opening>
+} @else {
+<app-add-opening></app-add-opening>
+}

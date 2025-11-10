@@ -1,0 +1,68 @@
+<div class="flex flex-row justify-between px-8 py-3 items-center h-[4rem]">
+  <!-- Page Title -->
+  <div class="text-primary text-l font-bold flex items-center">
+    <i class="bi bi-c-square-fill text-xl mr-1"></i>
+    hessPrep
+  </div>
+
+  <!-- Page Navigation -->
+  <div class="flex flex-row gap-5">
+    <!-- Shrunk Navigation -->
+    <div class="flex md:hidden gap-3 items-center">
+      <app-external-navigation [externalRoutes]="externalRoutes"></app-external-navigation>
+      <p-button
+        class="ml-5"
+        [icon]="hamburgerMenu.overlayVisible ? 'pi pi-times' : 'pi pi-bars'"
+        (click)="hamburgerMenu.toggle($event)"
+        text="true"
+        rounded="true"
+      />
+      <p-popover
+        #hamburgerMenu
+        [appendTo]="'body'"
+        styleClass="left-0 right-0 mt-5 rounded-t-none after:hidden before:hidden"
+      >
+        <div class="flex flex-col">
+          @for (item of internalRoutes; track item) {
+          <app-navigation-item
+            [isMobile]="true"
+            [title]="item.label"
+            [icon]="item.icon"
+            [route]="item.route"
+            (click)="hamburgerMenu.toggle($event)"
+            (saveRoute)="saveRoute($event)"
+          ></app-navigation-item>
+          }
+        </div>
+      </p-popover>
+      <p-button
+        [icon]="isDarkMode() ? 'pi pi-moon' : 'pi pi-sun'"
+        [text]="true"
+        (click)="toggleDarkMode()"
+        styleClass="!w-12 !h-12"
+      ></p-button>
+    </div>
+
+    <!-- Full Navigation -->
+    <div class="hidden md:flex items-center gap-10">
+      @for (item of internalRoutes; track item) {
+      <app-navigation-item
+        [isMobile]="false"
+        [title]="item.label"
+        [icon]="item.icon"
+        [route]="item.route"
+        (saveRoute)="saveRoute($event)"
+      ></app-navigation-item>
+      }
+      <span>|</span>
+      <app-external-navigation [externalRoutes]="externalRoutes"></app-external-navigation>
+      <span>|</span>
+      <p-button
+        [icon]="isDarkMode() ? 'pi pi-moon' : 'pi pi-sun'"
+        [text]="true"
+        (click)="toggleDarkMode()"
+        styleClass="!w-12 !h-12"
+      ></p-button>
+    </div>
+  </div>
+</div>
