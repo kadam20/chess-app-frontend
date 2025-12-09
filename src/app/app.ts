@@ -10,9 +10,7 @@ import { Header } from './layout/components/header/header';
       <div class="fixed w-full z-50">
         <app-header></app-header>
       </div>
-      <div
-        class="mt-[4rem] overflow-auto h-[calc(100vh-4rem)] bg-[var(--p-surface-background)]"
-      >
+      <div class="mt-[4rem] overflow-auto h-[calc(100vh-4rem)] bg-[var(--p-surface-background)]">
         <router-outlet></router-outlet>
       </div>
     </div>

@@ -79,14 +79,14 @@ export class PracticeSidebar {
     this.displayedOpenings.set(this.openings());
     if (value === FilterEnum.ALL) return;
     this.displayedOpenings.set(
-      this.openings().filter((o) => o.isForWhite === (value === FilterEnum.WHITE))
+      this.openings().filter((o) => o.isForWhite === (value === FilterEnum.WHITE)),
     );
   }
 
   filterByName(name: string) {
     this.filterOption.set(FilterEnum.ALL);
     this.displayedOpenings.set(
-      this.openings().filter((o) => o.name.toLowerCase().includes(name.toLowerCase()))
+      this.openings().filter((o) => o.name.toLowerCase().includes(name.toLowerCase())),
     );
   }
 
@@ -110,7 +110,7 @@ export class PracticeSidebar {
       .pipe(
         takeUntilDestroyed(this._destroyRef),
         filter((data) => !!data?.formData),
-        switchMap((data) => this._practiceService.saveOpening(data.formData))
+        switchMap((data) => this._practiceService.saveOpening(data.formData)),
       )
       .subscribe({
         next: () => {

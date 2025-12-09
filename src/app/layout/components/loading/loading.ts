@@ -16,7 +16,8 @@ import { Component, inject } from '@angular/core';
         color: var(--p-primary-color);
         border: 2px solid;
         box-sizing: border-box;
-        background: repeating-conic-gradient(#0000 0 90deg, currentColor 0 180deg),
+        background:
+          repeating-conic-gradient(#0000 0 90deg, currentColor 0 180deg),
           repeating-conic-gradient(currentColor 0 90deg, #0000 0 180deg);
         background-size: 16px 16px;
         background-position: 0 0;
@@ -25,7 +26,9 @@ import { Component, inject } from '@angular/core';
 
       @keyframes l7 {
         100% {
-          background-position: 0px 32px, 16px 0px;
+          background-position:
+            0px 32px,
+            16px 0px;
         }
       }
     `,

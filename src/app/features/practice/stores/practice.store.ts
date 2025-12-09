@@ -64,5 +64,5 @@ export const PracticeStore = signalStore(
     onInit() {
       store.loadOpenings();
     },
-  }))
+  })),
 );

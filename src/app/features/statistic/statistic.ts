@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-statistic',
   imports: [],
   templateUrl: './statistic.html',
-  styleUrl: './statistic.scss'
+  styleUrl: './statistic.scss',
 })
-export class Statistic {
-
-}
+export class Statistic {}

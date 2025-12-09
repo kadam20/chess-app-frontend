@@ -8,8 +8,8 @@
     aria-labelledby="basic"
   />
 </div>
-@if(selectedPage() === pageOptionsEnum.EDIT){
-<app-edit-opening [openings]="openings()" (reloadOpenings)="reloadOpenings()"></app-edit-opening>
+@if (selectedPage() === pageOptionsEnum.EDIT) {
+  <app-edit-opening [openings]="openings()" (reloadOpenings)="reloadOpenings()"></app-edit-opening>
 } @else {
-<app-add-opening></app-add-opening>
+  <app-add-opening></app-add-opening>
 }

@@ -31,7 +31,7 @@ export const CustomPreset = definePreset(Aura, {
           color: '#ffffff',
           focusColor: '#ffffff',
         },
-         surface: {
+        surface: {
           card: '{zinc.100}',
           background: '{zinc.200}',
         },
@@ -50,7 +50,7 @@ export const CustomPreset = definePreset(Aura, {
           color: 'rgba(255,255,255,.87)',
           focusColor: 'rgba(255,255,255,.87)',
         },
-         surface: {
+        surface: {
           card: '{zinc.900}',
           background: '{zinc.800}',
         },

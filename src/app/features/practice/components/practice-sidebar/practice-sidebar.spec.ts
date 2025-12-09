@@ -8,9 +8,8 @@ describe('PracticeSidebar', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PracticeSidebar]
-    })
-    .compileComponents();
+      imports: [PracticeSidebar],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PracticeSidebar);
     component = fixture.componentInstance;

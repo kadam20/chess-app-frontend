@@ -8,9 +8,8 @@ describe('ManageOpening', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ManageOpening]
-    })
-    .compileComponents();
+      imports: [ManageOpening],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ManageOpening);
     component = fixture.componentInstance;

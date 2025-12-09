@@ -19,7 +19,7 @@ export class Board {
     const opening = this.selectedOpening();
     if (!opening) return null;
 
-    const movesArray =[]
+    const movesArray = [];
     // const movesArray = opening.moves.split(' ');
     const filteredMoves = movesArray.filter((move) => isNaN(Number(move)) && move !== '*');
 

@@ -24,14 +24,14 @@
       >
         <div class="flex flex-col">
           @for (item of internalRoutes; track item) {
-          <app-navigation-item
-            [isMobile]="true"
-            [title]="item.label"
-            [icon]="item.icon"
-            [route]="item.route"
-            (click)="hamburgerMenu.toggle($event)"
-            (saveRoute)="saveRoute($event)"
-          ></app-navigation-item>
+            <app-navigation-item
+              [isMobile]="true"
+              [title]="item.label"
+              [icon]="item.icon"
+              [route]="item.route"
+              (click)="hamburgerMenu.toggle($event)"
+              (saveRoute)="saveRoute($event)"
+            ></app-navigation-item>
           }
         </div>
       </p-popover>
@@ -46,13 +46,13 @@
     <!-- Full Navigation -->
     <div class="hidden md:flex items-center gap-10">
       @for (item of internalRoutes; track item) {
-      <app-navigation-item
-        [isMobile]="false"
-        [title]="item.label"
-        [icon]="item.icon"
-        [route]="item.route"
-        (saveRoute)="saveRoute($event)"
-      ></app-navigation-item>
+        <app-navigation-item
+          [isMobile]="false"
+          [title]="item.label"
+          [icon]="item.icon"
+          [route]="item.route"
+          (saveRoute)="saveRoute($event)"
+        ></app-navigation-item>
       }
       <span>|</span>
       <app-external-navigation [externalRoutes]="externalRoutes"></app-external-navigation>
