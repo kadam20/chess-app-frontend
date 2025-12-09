@@ -1,34 +1,34 @@
 <p-table
-  [scrollable]="true"
-  [value]="openings()"
-  styleClass="-mx-4 mr-2 ml-2"
-  sortMode="single"
-  scrollHeight="30vh"
-  rowGroupMode="subheader"
+    [scrollable]="true"
+    [value]="openings()"
+    styleClass="-mx-4 mr-2 ml-2"
+    sortMode="single"
+    scrollHeight="30vh"
+    rowGroupMode="subheader"
 >
-  <ng-template pTemplate="header">
-    <tr class="bg-background">
-      <th>Name</th>
-      <th>ECO Code</th>
-      <th>Moves</th>
-      <th>Delete</th>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="body" let-opening>
-    <tr class="w-full bg-background">
-      <td class="w-[150px] truncate">{{ opening.name }}</td>
-      <td class="w-[150px] truncate">{{ opening.ecoCode }}</td>
-      <td class="truncat max-w-sm italic text-gray-400">
-        {{ opening.moves }}
-      </td>
-      <td class="truncat w-[30px] italic text-gray-400">
-        <p-button
-          icon="pi pi-trash"
-          (click)="deleteOpening(opening.id)"
-          severity="danger"
-        ></p-button>
-      </td>
-    </tr>
-  </ng-template>
+    <ng-template pTemplate="header">
+        <tr class="bg-background">
+            <th>Name</th>
+            <th>ECO Code</th>
+            <th>Moves</th>
+            <th>Delete</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-opening>
+        <tr class="w-full bg-background">
+            <td class="w-[150px] truncate">{{ opening.name }}</td>
+            <td class="w-[150px] truncate">{{ opening.ecoCode }}</td>
+            <td class="truncat max-w-sm italic text-gray-400">
+                {{ opening.moves }}
+            </td>
+            <td class="truncat w-[30px] italic text-gray-400">
+                <p-button
+                    icon="pi pi-trash"
+                    (click)="deleteOpening(opening.id)"
+                    severity="danger"
+                ></p-button>
+            </td>
+        </tr>
+    </ng-template>
 </p-table>
 <p-confirmpopup />

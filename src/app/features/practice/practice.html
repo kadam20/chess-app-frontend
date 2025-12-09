@@ -1,47 +1,49 @@
 <section class="flex h-full">
-  <div class="w-130 h-full bg-[var(--p-surface-card)]">
-    <app-practice-sidebar />
-  </div>
-  <div></div>
-  <div class="w-full">
-    <div class="flex justify-center mt-15 gap-5">
-      <div class="flex justify-center">
-        <app-board />
-      </div>
-      <div class="flex flex-col bg-[var(--p-surface-card)] p-5 rounded-xl h-[750px] w-95">
-        <div class="flex flex-col">
-          <span class="text-center text-3xl text-[var(--p-surface-500)]">Practice Opening: </span>
-          @if (!selectedOpening()) {
-            <div class="flex flex-col justify-center gap-2 items-center text-center mt-15">
-              <i class="pi pi-info-circle text-blue-400 !text-3xl"></i>
-              <span>Select an opening to start practicing.</span>
-            </div>
-          } @else {
-            <span class="text-center text-3xl">{{ selectedOpening()?.name }}</span>
-            <span class="mt-5 mb-3">Variations:</span>
-            <div class="grid gap-3 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-              @for (variation of selectedOpening()?.variations; track $index) {
-                <div>
-                  <p-tag>Variation {{ $index + 1 }}</p-tag>
-                </div>
-              }
-            </div>
-            <span class="mt-5 mb-3">Moves:</span>
-            <div class="flex gap-3">
-              {{ currentMoveSequence().join(' ') }}
-            </div>
-          }
-        </div>
-        <div class="flex flex-col gap-1 mt-auto">
-          <div class="w-full text-right text-gray-400">Mistakes: 0</div>
-          <p-button
-            fluid
-            icon="pi pi-refresh"
-            label="Restart Practice"
-            [disabled]="!selectedOpening()"
-          />
-        </div>
-      </div>
+    <div class="w-130 h-full bg-[var(--p-surface-card)]">
+        <app-practice-sidebar />
     </div>
-  </div>
+    <div></div>
+    <div class="w-full">
+        <div class="flex justify-center mt-15 gap-5">
+            <div class="flex justify-center">
+                <app-board />
+            </div>
+            <div class="flex flex-col bg-[var(--p-surface-card)] p-5 rounded-xl h-[750px] w-95">
+                <div class="flex flex-col">
+                    <span class="text-center text-3xl text-[var(--p-surface-500)]"
+                        >Practice Opening:
+                    </span>
+                    @if (!selectedOpening()) {
+                    <div class="flex flex-col justify-center gap-2 items-center text-center mt-15">
+                        <i class="pi pi-info-circle text-blue-400 !text-3xl"></i>
+                        <span>Select an opening to start practicing.</span>
+                    </div>
+                    } @else {
+                    <span class="text-center text-3xl">{{ selectedOpening()?.name }}</span>
+                    <span class="mt-5 mb-3">Variations:</span>
+                    <div class="grid gap-3 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
+                        @for (variation of selectedOpening()?.variations; track $index) {
+                        <div>
+                            <p-tag>Variation {{ $index + 1 }}</p-tag>
+                        </div>
+                        }
+                    </div>
+                    <span class="mt-5 mb-3">Moves:</span>
+                    <div class="flex gap-3">
+                        {{ currentMoveSequence().join(' ') }}
+                    </div>
+                    }
+                </div>
+                <div class="flex flex-col gap-1 mt-auto">
+                    <div class="w-full text-right text-gray-400">Mistakes: 0</div>
+                    <p-button
+                        fluid
+                        icon="pi pi-refresh"
+                        label="Restart Practice"
+                        [disabled]="!selectedOpening()"
+                    />
+                </div>
+            </div>
+        </div>
+    </div>
 </section>

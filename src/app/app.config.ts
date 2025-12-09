@@ -1,7 +1,7 @@
 import {
-  ApplicationConfig,
-  provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection,
+    ApplicationConfig,
+    provideBrowserGlobalErrorListeners,
+    provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
@@ -14,21 +14,21 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { MessageService } from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes),
-    provideAnimationsAsync(),
-    provideHttpClient(),
-    DialogService,
-    MessageService,
-    providePrimeNG({
-      theme: {
-        preset: CustomPreset,
-        options: {
-          darkModeSelector: '.dark',
-        },
-      },
-    }),
-  ],
+    providers: [
+        provideBrowserGlobalErrorListeners(),
+        provideZoneChangeDetection({ eventCoalescing: true }),
+        provideRouter(routes),
+        provideAnimationsAsync(),
+        provideHttpClient(),
+        DialogService,
+        MessageService,
+        providePrimeNG({
+            theme: {
+                preset: CustomPreset,
+                options: {
+                    darkModeSelector: '.dark',
+                },
+            },
+        }),
+    ],
 };

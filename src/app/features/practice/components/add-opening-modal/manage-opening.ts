@@ -6,28 +6,28 @@ import { EditOpening } from './components/edit-opening/edit-opening';
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 
 enum PageOptions {
-  EDIT = 'edit',
-  ADD = 'add',
+    EDIT = 'edit',
+    ADD = 'add',
 }
 
 @Component({
-  selector: 'app-add-opening-modal',
-  imports: [SelectButton, FormsModule, AddOpening, EditOpening],
-  templateUrl: './manage-opening.html',
-  styleUrl: './manage-opening.scss',
+    selector: 'app-add-opening-modal',
+    imports: [SelectButton, FormsModule, AddOpening, EditOpening],
+    templateUrl: './manage-opening.html',
+    styleUrl: './manage-opening.scss',
 })
 export class AddOpeningModal {
-  private readonly _config = inject(DynamicDialogConfig).data;
-  readonly openings = this._config.openings;
-  readonly pageOptionsEnum = PageOptions;
-  readonly selectedPage = model<string>(PageOptions.ADD);
+    private readonly _config = inject(DynamicDialogConfig).data;
+    readonly openings = this._config.openings;
+    readonly pageOptionsEnum = PageOptions;
+    readonly selectedPage = model<string>(PageOptions.ADD);
 
-  readonly pageOptions: { label: string; value: string }[] = [
-    { label: 'Add new Opening', value: PageOptions.ADD },
-    { label: 'Edit Openings', value: PageOptions.EDIT },
-  ];
+    readonly pageOptions: { label: string; value: string }[] = [
+        { label: 'Add new Opening', value: PageOptions.ADD },
+        { label: 'Edit Openings', value: PageOptions.EDIT },
+    ];
 
-  reloadOpenings() {
-    this._config.reloadOpenings();
-  }
+    reloadOpenings() {
+        this._config.reloadOpenings();
+    }
 }

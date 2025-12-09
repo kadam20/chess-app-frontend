@@ -1,49 +1,49 @@
 <form [formGroup]="openingForm" class="flex flex-col gap-4 w-full p-15">
-  <div class="flex w-full gap-4">
-    <p-floatlabel variant="in">
-      <input pInputText id="name" formControlName="name" fluid type="text" />
-      <label for="name">Name</label>
-    </p-floatlabel>
+    <div class="flex w-full gap-4">
+        <p-floatlabel variant="in">
+            <input pInputText id="name" formControlName="name" fluid type="text" />
+            <label for="name">Name</label>
+        </p-floatlabel>
 
-    <p-floatlabel variant="in">
-      <input pInputText id="ecoCode" formControlName="ecoCode" type="text" />
-      <label for="ecoCode">ECO Code</label>
-    </p-floatlabel>
+        <p-floatlabel variant="in">
+            <input pInputText id="ecoCode" formControlName="ecoCode" type="text" />
+            <label for="ecoCode">ECO Code</label>
+        </p-floatlabel>
 
-    <div class="flex items-center gap-3">
-      <p-toggleswitch formControlName="isForWhite"></p-toggleswitch>
-      <label for="isForWhite">Is for White</label>
+        <div class="flex items-center gap-3">
+            <p-toggleswitch formControlName="isForWhite"></p-toggleswitch>
+            <label for="isForWhite">Is for White</label>
+        </div>
     </div>
-  </div>
 
-  <p-floatlabel variant="in">
-    <textarea
-      pInputTextarea
-      id="moves"
-      formControlName="moves"
-      style="resize: none"
-      fluid
-      rows="8"
-      [autoResize]="false"
-    ></textarea>
-    <label for="moves">Moves</label>
-  </p-floatlabel>
+    <p-floatlabel variant="in">
+        <textarea
+            pInputTextarea
+            id="moves"
+            formControlName="moves"
+            style="resize: none"
+            fluid
+            rows="8"
+            [autoResize]="false"
+        ></textarea>
+        <label for="moves">Moves</label>
+    </p-floatlabel>
 
-  <p-floatlabel variant="in">
-    <textarea
-      pInputTextarea
-      id="description"
-      formControlName="description"
-      rows="3"
-      fluid
-      [autoResize]="false"
-      style="resize: none"
-    ></textarea>
-    <label for="description">Description</label>
-  </p-floatlabel>
+    <p-floatlabel variant="in">
+        <textarea
+            pInputTextarea
+            id="description"
+            formControlName="description"
+            rows="3"
+            fluid
+            [autoResize]="false"
+            style="resize: none"
+        ></textarea>
+        <label for="description">Description</label>
+    </p-floatlabel>
 
-  <div class="flex justify-end gap-2">
-    <p-button label="Cancel" (click)="onCancel()" severity="secondary"></p-button>
-    <p-button label="Save" (click)="onSave()" [disabled]="openingForm.invalid"></p-button>
-  </div>
+    <div class="flex justify-end gap-2">
+        <p-button label="Cancel" (click)="onCancel()" severity="secondary"></p-button>
+        <p-button label="Save" (click)="onSave()" [disabled]="openingForm.invalid"></p-button>
+    </div>
 </form>
